@@ -87,7 +87,7 @@ const itemPositions=[[-2.8,1.45,1.6],[-.8,1.05,3.05],[1.45,1.2,2.7],[2.95,1.3,.7
  // 11 value card
 {const g=addGroup(10,...itemPositions[10]);const card=mesh(g,new THREE.BoxGeometry(1.05,.07,.68),champagne);const border=mesh(g,new THREE.BoxGeometry(.98,.015,.61),gold,0,.045,0);border.material=mat(0xb18f58,.65,.25);const mark=mesh(g,new THREE.BoxGeometry(.5,.015,.06),gold,0,.06,.12);}
 const hitTargets=[];objectGroups.forEach(g=>g.traverse(o=>{if(o.isMesh){o.userData.itemIndex=g.userData.index;hitTargets.push(o);}}));
-let selected=-1,closed=false;
+let selected=-1,closed=true;
 function selectItem(index){selected=index;choices.forEach((b,i)=>b.classList.toggle('active',i===index));const d=descriptions[index];detail.querySelector('.unbox-detail-index').textContent=String(index+1).padStart(2,'0')+' / 11';detail.querySelector('strong').textContent=d[0];detail.querySelector('p').textContent=d[1];objectGroups.forEach((g,i)=>g.scale.setScalar(i===index?1.13:1));}
 choices.forEach((b,i)=>b.addEventListener('click',()=>selectItem(i)));
 function setLid(open){closed=!open;lidPivot.rotation.x=open?-.95:0;openButton.innerHTML=open?'بستن جعبه <span>↙</span>':'باز کردن جعبه <span>↗</span>';if(open)phone.position.y=1.18;}

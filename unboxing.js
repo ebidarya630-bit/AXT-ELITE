@@ -26,10 +26,10 @@ const descriptions=[
 const scene=new THREE.Scene();scene.background=new THREE.Color('#eee8dc');scene.fog=new THREE.Fog('#eee8dc',13,25);
 const camera=new THREE.PerspectiveCamera(34,1,.1,80);camera.position.set(8.5,7.5,10.5);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
 const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=6;controls.maxDistance=17;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,.35,0);
 scene.add(new THREE.HemisphereLight(0xfff8e9,0x8c806b,2.1));
-const key=new THREE.DirectionalLight(0xffedcf,3.5);key.position.set(-5,9,6);scene.add(key);
+const key=new THREE.DirectionalLight(0xffedcf,3.5);key.position.set(-5,9,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-8;scene.add(key);
 const fill=new THREE.DirectionalLight(0xffffff,2.1);fill.position.set(6,5,-5);scene.add(fill);
 const rim=new THREE.PointLight(0xd7b779,38,18);rim.position.set(-4,3,-4);scene.add(rim);
 const gold=new THREE.MeshPhysicalMaterial({color:0xc9ad78,metalness:.78,roughness:.24,clearcoat:.65});
@@ -38,7 +38,7 @@ const ivory=new THREE.MeshPhysicalMaterial({color:0xf7f1e5,metalness:.08,roughne
 const dark=new THREE.MeshPhysicalMaterial({color:0x282b29,metalness:.52,roughness:.24,clearcoat:1});
 const glass=new THREE.MeshPhysicalMaterial({color:0xc9d9d5,metalness:.08,roughness:.12,transparent:true,opacity:.38,transmission:.35,thickness:.15});
 const silver=new THREE.MeshStandardMaterial({color:0xbfc0bc,metalness:.85,roughness:.22});
-const floor=new THREE.Mesh(new THREE.CircleGeometry(11,96),new THREE.MeshStandardMaterial({color:0xe9e2d5,roughness:.82}));floor.rotation.x=-Math.PI/2;floor.position.y=-.08;scene.add(floor);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(11,96),new THREE.MeshStandardMaterial({color:0xe9e2d5,roughness:.82}));floor.rotation.x=-Math.PI/2;floor.position.y=-.08;floor.receiveShadow=true;scene.add(floor);
 const platform=new THREE.Mesh(new THREE.CylinderGeometry(3.55,3.7,.16,96),new THREE.MeshStandardMaterial({color:0xf8f3e9,metalness:.18,roughness:.42}));platform.position.y=.02;scene.add(platform);
 const rimMesh=new THREE.Mesh(new THREE.TorusGeometry(3.48,.018,8,128),gold);rimMesh.rotation.x=Math.PI/2;rimMesh.position.y=.11;scene.add(rimMesh);
 const groundShadow=new THREE.Mesh(new THREE.CircleGeometry(2.9,64),new THREE.MeshBasicMaterial({color:0x9d8a69,transparent:true,opacity:.12}));groundShadow.rotation.x=-Math.PI/2;groundShadow.position.y=.115;scene.add(groundShadow);
@@ -86,7 +86,7 @@ const itemPositions=[[-2.8,1.45,1.6],[-.8,1.05,3.05],[1.45,1.2,2.7],[2.95,1.3,.7
 {const g=addGroup(9,...itemPositions[9]);mesh(g,new THREE.BoxGeometry(.66,.5,.66),gold,0,0,0);mesh(g,new THREE.BoxGeometry(.12,.53,.68),champagne,0,.02,0);mesh(g,new THREE.BoxGeometry(.68,.53,.12),champagne,0,.02,0);const bow1=mesh(g,new THREE.TorusGeometry(.17,.035,10,28,Math.PI),champagne,-.13,.3,0);bow1.rotation.z=Math.PI;const bow2=mesh(g,new THREE.TorusGeometry(.17,.035,10,28,Math.PI),champagne,.13,.3,0);}
  // 11 value card
 {const g=addGroup(10,...itemPositions[10]);const card=mesh(g,new THREE.BoxGeometry(1.05,.07,.68),champagne);const border=mesh(g,new THREE.BoxGeometry(.98,.015,.61),gold,0,.045,0);border.material=mat(0xb18f58,.65,.25);const mark=mesh(g,new THREE.BoxGeometry(.5,.015,.06),gold,0,.06,.12);}
-const hitTargets=[];objectGroups.forEach(g=>g.traverse(o=>{if(o.isMesh){o.userData.itemIndex=g.userData.index;hitTargets.push(o);}}));
+const hitTargets=[];objectGroups.forEach(g=>g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.userData.itemIndex=g.userData.index;hitTargets.push(o);}}));box.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
 let selected=-1,closed=true;
 function selectItem(index){selected=index;choices.forEach((b,i)=>b.classList.toggle('active',i===index));const d=descriptions[index];detail.querySelector('.unbox-detail-index').textContent=String(index+1).padStart(2,'0')+' / 11';detail.querySelector('strong').textContent=d[0];detail.querySelector('p').textContent=d[1];objectGroups.forEach((g,i)=>g.scale.setScalar(i===index?1.13:1));}
 choices.forEach((b,i)=>b.addEventListener('click',()=>selectItem(i)));

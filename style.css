@@ -62,3 +62,10 @@ body{background:#fff;color:#25231f}
 .spec-feature p{font-size:10px;line-height:2.2;color:#655e52;margin:5px 0 0}
 @media(max-width:760px){.year-selector{gap:9px}.year-card{min-height:135px;padding:16px 13px}.year-card strong{font-size:35px}.year-phone-grid{gap:10px}.year-phone-card{gap:10px}.phone-visual{flex-basis:100px;height:135px}}
 @media(max-width:560px){.year-selector{grid-template-columns:1fr;gap:8px;margin:28px 0}.year-card{min-height:105px;padding:13px 17px}.year-card strong{font-size:32px;margin:1px 0}.year-card-kicker{font-size:6px}.year-card-bottom{font-size:8px}.year-phone-grid{grid-template-columns:1fr}.year-phone-card{min-height:135px}.phone-visual{flex-basis:116px;height:145px}.year-heading h3{font-size:21px}.spec-grid{grid-template-columns:1fr 1fr}.spec-item{padding:10px}.spec-item strong{font-size:10px}}
+
+/* Prevent the default blue tap flash on touch devices */
+html,body,body *{-webkit-tap-highlight-color:transparent}
+button,a,[role="button"]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus{outline:none}
+button:focus-visible,a:focus-visible,[role="button"]:focus-visible{outline:2px solid #b69a67;outline-offset:3px;border-radius:4px}
+button:active,a:active{color:inherit}

@@ -4,7 +4,6 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.170.0/exampl
 const canvas=document.querySelector('#unbox-canvas');
 const wrap=document.querySelector('#unbox-canvas-wrap');
 const loading=document.querySelector('#unbox-loading');
-const stage=document.querySelector('.unbox-viewer');
 const choices=[...document.querySelectorAll('.unbox-choice')];
 const detail=document.querySelector('#unbox-detail');
 const openButton=document.querySelector('#unbox-open');
@@ -24,10 +23,10 @@ const descriptions=[
 ['کارت محصول به ارزش ۱۰۰ دلار','یک کارت محصول با ارزش اعلام‌شده ۱۰۰ دلار']
 ];
 const scene=new THREE.Scene();scene.background=new THREE.Color('#eee8dc');scene.fog=new THREE.Fog('#eee8dc',13,25);
-const camera=new THREE.PerspectiveCamera(34,1,.1,80);camera.position.set(9.8,8.2,12.5);
+const camera=new THREE.PerspectiveCamera(34,1,.1,80);camera.position.set(7.2,6,8.5);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
-const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=7;controls.maxDistance=19;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,.78,0);
+const controls=new OrbitControls(camera,canvas);controls.enableDamping=true;controls.dampingFactor=.055;controls.minDistance=6;controls.maxDistance=15;controls.maxPolarAngle=Math.PI*.48;controls.target.set(0,.78,0);
 scene.add(new THREE.HemisphereLight(0xfff8e9,0x8c806b,2.1));
 const key=new THREE.DirectionalLight(0xffedcf,3.5);key.position.set(-5,9,6);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-8;key.shadow.camera.right=8;key.shadow.camera.top=8;key.shadow.camera.bottom=-8;scene.add(key);
 const fill=new THREE.DirectionalLight(0xffffff,2.1);fill.position.set(6,5,-5);scene.add(fill);
@@ -108,14 +107,13 @@ let isOpen=false,revealProgress=0,revealTarget=0;
 function setLid(open){isOpen=!!open;closed=!isOpen;revealTarget=isOpen?1:0;openButton.innerHTML=isOpen?'بستن جعبه <span>↙</span>':'باز کردن جعبه <span>↗</span>;openButton.setAttribute('aria-expanded',String(isOpen));}
 openButton?.addEventListener('click',()=>setLid(closed));
 setLid(false); // Contents remain concealed until the lid begins opening.
-resetButton?.addEventListener('click',()=>{controls.reset();camera.position.set(9.8,8.2,12.5);controls.target.set(0,.78,0);controls.update();});
+resetButton?.addEventListener('click',()=>{controls.reset();camera.position.set(7.2,6,8.5);controls.target.set(0,.78,0);controls.update();});
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 let pointerStart=null;
 canvas.addEventListener('pointerdown',event=>{pointerStart={x:event.clientX,y:event.clientY};});
 canvas.addEventListener('pointerup',event=>{if(!isOpen||!pointerStart)return;const moved=Math.hypot(event.clientX-pointerStart.x,event.clientY-pointerStart.y);pointerStart=null;if(moved>7)return;const rect=canvas.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(hitTargets,false)[0];if(hit&&hit.object.userData.itemIndex!==undefined)selectItem(hit.object.userData.itemIndex);});
 function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);}
 const observer=new ResizeObserver(resize);observer.observe(wrap);resize();
-const clock=new THREE.Clock();
 function animate(){requestAnimationFrame(animate);const lidTarget=revealTarget?-.98:0;lidPivot.rotation.x+=(lidTarget-lidPivot.rotation.x)*.085;revealProgress+=(revealTarget-revealProgress)*.085;objectGroups.forEach((g,i)=>{const stagger=Math.max(0,Math.min(1,(revealProgress-i*.025)/.975));g.visible=stagger>.012;const target=.68*g.userData.targetScale*stagger;const current=g.scale.x;const next=current+(target-current)*.18;g.scale.setScalar(next);});controls.update();renderer.render(scene,camera);}
 animate();loading?.classList.add('is-ready');selectItem(0);
 }

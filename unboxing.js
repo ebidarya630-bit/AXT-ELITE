@@ -101,6 +101,7 @@ function selectItem(index){selected=index;choices.forEach((b,i)=>b.classList.tog
 choices.forEach((b,i)=>b.addEventListener('click',()=>selectItem(i)));
 function setLid(open){closed=!open;lidPivot.rotation.x=open?-1.08:0;openButton.innerHTML=open?'بستن جعبه <span>↙</span>':'باز کردن جعبه <span>↗</span>';objectGroups.forEach(g=>{g.visible=open;});}
 openButton?.addEventListener('click',()=>setLid(closed));
+setLid(false); // Keep the full contents concealed until the first opening.
 resetButton?.addEventListener('click',()=>{controls.reset();camera.position.set(9.8,8.2,12.5);controls.target.set(0,.48,0);controls.update();});
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
 canvas.addEventListener('pointerup',event=>{const rect=canvas.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(hitTargets,false)[0];if(hit&&hit.object.userData.itemIndex!==undefined)selectItem(hit.object.userData.itemIndex);});

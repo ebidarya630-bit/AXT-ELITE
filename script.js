@@ -17,22 +17,3 @@ yearContent.addEventListener('click',event=>{const card=event.target.closest('[d
 const closeModal=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');};
 modal?.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',closeModal));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('open'))closeModal();});
-/* 3D unboxing interactions */
-const unboxStage=document.querySelector('#unbox-stage');
-const unboxToggle=document.querySelector('#unbox-open');
-const unboxDetail=document.querySelector('#unbox-detail');
-const packageItems=[
- ['گوشی AXT ELITE','دستگاه اصلی خانواده AXT ELITE XZ1'],
- ['کابل شارژ USB','کابل USB برای اتصال و شارژ گوشی'],
- ['آداپتور ۳۳ وات','آداپتور شارژ دیواری با توان ۳۳ وات'],
- ['قاب شفاف جامد','قاب محافظ شفاف با ظاهر ساده'],
- ['قاب شفاف طلایی','قاب شفاف با فریم پلاستیکی طلایی'],
- ['فلش USB، ۳۲ گیگابایت','حافظه فلش USB با ظرفیت ۳۲ گیگابایت'],
- ['۳ دفترچه راهنما','سه دفترچه راهنمای همراه محصول'],
- ['۲ سوزن سیم‌کارت','دو ابزار خارج‌کردن خشاب سیم‌کارت'],
- ['۱ عدد گلس','محافظ شیشه‌ای صفحه‌نمایش'],
- ['۱ جایزه مخصوص','هدیه ویژه قرارگرفته در بسته‌بندی'],
- ['کارت محصول به ارزش ۱۰۰ دلار','یک کارت محصول با ارزش اعلام‌شده ۱۰۰ دلار']
-];
-unboxToggle?.addEventListener('click',()=>{const closed=unboxStage.classList.toggle('is-closed');unboxToggle.setAttribute('aria-pressed',String(!closed));unboxToggle.innerHTML=closed?'باز کردن جعبه <span>↻</span>':'بستن جعبه <span>↻</span>';});
-unboxStage?.querySelectorAll('[data-item]').forEach(button=>button.addEventListener('click',()=>{const index=Number(button.dataset.item),item=packageItems[index];unboxStage.querySelectorAll('.unbox-item').forEach(node=>node.classList.toggle('active',node===button));unboxDetail.querySelector('.unbox-detail-index').textContent=String(index+1).padStart(2,'0')+' / 11';unboxDetail.querySelector('strong').textContent=item[0];unboxDetail.querySelector('p').textContent=item[1];}));

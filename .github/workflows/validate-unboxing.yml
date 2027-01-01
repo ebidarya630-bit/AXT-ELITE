@@ -36,3 +36,53 @@ jobs:
           }
           console.log('Validated: 11 item models, package branding, tray structure, controls and animated reveal.');
           NODE
+      - name: Install Playwright
+        run: npm install --no-save --no-package-lock playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run desktop and mobile unboxing smoke tests
+        run: |
+          python3 -m http.server 4173 > /tmp/axt-pages.log 2>&1 &
+          node --input-type=module <<'NODE'
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch({ headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-webgl'] });
+          const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+          const errors = [];
+          page.on('pageerror', error => errors.push(error.message));
+          try {
+            await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle', timeout: 90000 });
+            await page.waitForFunction(() => document.querySelector('.unbox-loading')?.classList.contains('is-ready'), null, { timeout: 30000 });
+            const desktop = await page.evaluate(() => ({
+              canvasWidth: document.querySelector('#unbox-canvas').clientWidth,
+              canvasHeight: document.querySelector('#unbox-canvas').clientHeight,
+              webgl: !!document.querySelector('#unbox-canvas').getContext('webgl2'),
+              expanded: document.querySelector('#unbox-open').getAttribute('aria-expanded')
+            }));
+            if (!desktop.webgl || desktop.canvasWidth < 300 || desktop.canvasHeight < 250 || desktop.expanded !== 'false') {
+              throw new Error('Desktop 3D scene did not initialize correctly: ' + JSON.stringify(desktop));
+            }
+            await page.locator('#unbox-open').click();
+            await page.waitForTimeout(1800);
+            if (await page.locator('#unbox-open').getAttribute('aria-expanded') !== 'true') throw new Error('Box did not enter the open state');
+            await page.locator('.unbox-choice[data-item="10"]').click();
+            if (!(await page.locator('#unbox-detail strong').textContent()).includes('۱۰۰ دلار')) throw new Error('Selecting the 11th item did not update its detail');
+            await page.locator('#unbox-open').click();
+            await page.waitForTimeout(500);
+            if (await page.locator('#unbox-open').getAttribute('aria-expanded') !== 'false') throw new Error('Box did not close');
+            await page.setViewportSize({ width: 390, height: 844 });
+            await page.waitForTimeout(500);
+            const mobile = await page.evaluate(() => ({
+              canvasWidth: document.querySelector('#unbox-canvas').clientWidth,
+              canvasHeight: document.querySelector('#unbox-canvas').clientHeight,
+              pageWidth: document.documentElement.scrollWidth,
+              viewportWidth: document.documentElement.clientWidth
+            }));
+            if (mobile.canvasWidth < 280 || mobile.canvasHeight < 250 || mobile.pageWidth > mobile.viewportWidth + 2) {
+              throw new Error('Mobile layout check failed: ' + JSON.stringify(mobile));
+            }
+            if (errors.length) throw new Error('Browser errors: ' + errors.join(' | '));
+            console.log('Passed desktop WebGL, open/close, item selection, and mobile layout checks.');
+          } finally {
+            await browser.close();
+          }
+          NODE

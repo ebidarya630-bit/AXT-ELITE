@@ -43,12 +43,23 @@ const platform=new THREE.Mesh(new THREE.CylinderGeometry(4.35,4.5,.16,96),new TH
 const rimMesh=new THREE.Mesh(new THREE.TorusGeometry(4.05,.018,8,128),gold);rimMesh.rotation.x=Math.PI/2;rimMesh.position.y=.11;scene.add(rimMesh);
 const groundShadow=new THREE.Mesh(new THREE.CircleGeometry(3.8,64),new THREE.MeshBasicMaterial({color:0x9d8a69,transparent:true,opacity:.12}));groundShadow.rotation.x=-Math.PI/2;groundShadow.position.y=.115;scene.add(groundShadow);
 const box=new THREE.Group();scene.add(box);
-const base=new THREE.Mesh(new THREE.BoxGeometry(5.8,.78,3.85),gold);base.position.y=.48;box.add(base);
-const inner=new THREE.Mesh(new THREE.BoxGeometry(5.62,.12,3.67),ivory);inner.position.set(0,.89,0);box.add(inner);
-const insert=new THREE.Mesh(new THREE.BoxGeometry(5.38,.12,3.42),champagne);insert.position.set(0,.98,0);box.add(insert);
-const cavity=new THREE.Mesh(new THREE.BoxGeometry(5.12,.045,3.16),new THREE.MeshStandardMaterial({color:0x75654b,roughness:.72}));cavity.position.set(0,1.065,0);box.add(cavity);
-const sideLine=new THREE.EdgesGeometry(new THREE.BoxGeometry(5.8,.78,3.85));const edge=new THREE.LineSegments(sideLine,new THREE.LineBasicMaterial({color:0x8f7549,transparent:true,opacity:.65}));edge.position.copy(base.position);box.add(edge);
-const lidPivot=new THREE.Group();lidPivot.position.set(0,.86,-1.925);box.add(lidPivot);
+const base=new THREE.Mesh(new THREE.BoxGeometry(5.8,.18,3.85),gold);base.position.y=.11;box.add(base);
+const wallHeight=1.3,wallY=.84,wall= .16;
+const walls=[
+ new THREE.Mesh(new THREE.BoxGeometry(5.8,wallHeight,wall),gold),
+ new THREE.Mesh(new THREE.BoxGeometry(5.8,wallHeight,wall),gold),
+ new THREE.Mesh(new THREE.BoxGeometry(wall,wallHeight,3.53),gold),
+ new THREE.Mesh(new THREE.BoxGeometry(wall,wallHeight,3.53),gold)
+];
+walls[0].position.set(0,wallY,-1.845);walls[1].position.set(0,wallY,1.845);walls[2].position.set(-2.82,wallY,0);walls[3].position.set(2.82,wallY,0);walls.forEach(w=>{w.castShadow=true;w.receiveShadow=true;box.add(w);});
+const inner=new THREE.Mesh(new THREE.BoxGeometry(5.48,.08,3.53),ivory);inner.position.set(0,.25,0);box.add(inner);
+const insert=new THREE.Mesh(new THREE.BoxGeometry(5.34,.035,3.39),champagne);insert.position.set(0,.307,0);box.add(insert);
+const cavity=new THREE.Mesh(new THREE.BoxGeometry(5.22,.018,3.27),new THREE.MeshStandardMaterial({color:0x75654b,roughness:.72}));cavity.position.set(0,.334,0);box.add(cavity);
+const sideLine=new THREE.EdgesGeometry(new THREE.BoxGeometry(5.8,1.48,3.85));const edge=new THREE.LineSegments(sideLine,new THREE.LineBasicMaterial({color:0x8f7549,transparent:true,opacity:.65}));edge.position.set(0,.76,0);box.add(edge);
+const dividerMaterial=new THREE.MeshPhysicalMaterial({color:0xe9dfca,metalness:.12,roughness:.48});
+for(const x of [-1.3,0,1.3]){const divider=new THREE.Mesh(new THREE.BoxGeometry(.045,.14,3.25),dividerMaterial);divider.position.set(x,.405,0);box.add(divider);}
+for(const z of [-.5,.58]){const divider=new THREE.Mesh(new THREE.BoxGeometry(5.25,.14,.045),dividerMaterial);divider.position.set(0,.405,z);box.add(divider);}
+const lidPivot=new THREE.Group();lidPivot.position.set(0,1.5,-1.925);box.add(lidPivot);
 const lid=new THREE.Mesh(new THREE.BoxGeometry(5.9,.26,3.92),champagne);lid.position.set(0,.13,1.96);lidPivot.add(lid);
 const lidInset=new THREE.Mesh(new THREE.BoxGeometry(5.62,.035,3.65),gold);lidInset.position.set(0,-.02,1.96);lidPivot.add(lidInset);
 const lidMark=new THREE.Mesh(new THREE.BoxGeometry(1.2,.018,.1),gold);lidMark.position.set(0,.265,1.96);lidPivot.add(lidMark);
@@ -62,17 +73,11 @@ const brandTexture=new THREE.CanvasTexture(brandCanvas);brandTexture.colorSpace=
 const brandPlate=new THREE.Mesh(new THREE.PlaneGeometry(2.35,.88),new THREE.MeshBasicMaterial({map:brandTexture,transparent:true,depthWrite:false}));
 brandPlate.rotation.x=-Math.PI/2;brandPlate.position.set(0,.274,1.96);lidPivot.add(brandPlate);
 
-const phone=new THREE.Group();box.add(phone);phone.position.set(0,1.18,0);
-const phoneBody=new THREE.Mesh(new THREE.BoxGeometry(1.05,.14,1.78),dark);phone.add(phoneBody);
-const phoneBack=new THREE.Mesh(new THREE.BoxGeometry(.99,.025,1.72),new THREE.MeshPhysicalMaterial({color:0x4b4c48,metalness:.55,roughness:.22}));phoneBack.position.y=.083;phone.add(phoneBack);
-const cameraPlate=new THREE.Mesh(new THREE.BoxGeometry(.46,.045,.48),gold);cameraPlate.position.set(-.23,.11,-.56);phone.add(cameraPlate);
-for(const [x,z] of [[-.35,-.67],[-.12,-.67],[-.35,-.44]]){const lens=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.025,24),silver);lens.position.set(x,.145,z);phone.add(lens);const iris=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.01,24),dark);iris.position.set(x,.163,z);phone.add(iris);}
-const phoneScreen=new THREE.Mesh(new THREE.BoxGeometry(.94,.018,1.66),new THREE.MeshPhysicalMaterial({color:0x242b2a,metalness:.15,roughness:.16,clearcoat:1}));phoneScreen.position.y=-.083;phone.add(phoneScreen);phone.visible=false;
 const objectGroups=[];
 const mat=(color,metalness=.2,roughness=.35,transparent=false,opacity=1)=>new THREE.MeshPhysicalMaterial({color,metalness,roughness,transparent,opacity,clearcoat:.5});
-function addGroup(index,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(.78);g.userData.index=index;box.add(g);objectGroups.push(g);return g;}
+function addGroup(index,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(.78);g.userData.index=index;g.userData.targetScale=1;box.add(g);objectGroups.push(g);return g;}
 function mesh(g,geometry,material,x=0,y=0,z=0){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);g.add(m);return m;}
-const itemPositions=[[-1.95,1.22,-1.05],[-.65,1.16,-1.05],[.65,1.2,-1.05],[1.95,1.2,-1.05],[-1.95,1.2,.05],[-.65,1.2,.05],[.65,1.2,.05],[1.95,1.2,.05],[-1.3,1.2,1.12],[0,1.2,1.12],[1.3,1.2,1.12]];
+const itemPositions=[[-1.95,.62,-1.05],[-.65,.62,-1.05],[.65,.62,-1.05],[1.95,.62,-1.05],[-1.95,.62,.05],[-.65,.62,.05],[.65,.62,.05],[1.95,.62,.05],[-1.3,.62,1.12],[0,.62,1.12],[1.3,.62,1.12]];
 // 01 phone
 {const g=addGroup(0,...itemPositions[0]);const body=mesh(g,new THREE.BoxGeometry(.78,.13,1.45),dark);body.rotation.y=-.2;const back=mesh(g,new THREE.BoxGeometry(.73,.025,1.4),champagne,0,.078,0);back.rotation.y=-.2;const cam=mesh(g,new THREE.BoxGeometry(.3,.04,.32),gold,-.16,.1,-.48);cam.rotation.y=-.2;for(const [x,z] of [[-.25,-.57],[-.08,-.57],[-.25,-.4]])mesh(g,new THREE.CylinderGeometry(.045,.045,.025,20),silver,x,.13,z);}
  // 02 cable
@@ -97,17 +102,20 @@ const itemPositions=[[-1.95,1.22,-1.05],[-.65,1.16,-1.05],[.65,1.2,-1.05],[1.95,
 {const g=addGroup(10,...itemPositions[10]);const card=mesh(g,new THREE.BoxGeometry(1.05,.07,.68),champagne);const border=mesh(g,new THREE.BoxGeometry(.98,.015,.61),gold,0,.045,0);border.material=mat(0xb18f58,.65,.25);const mark=mesh(g,new THREE.BoxGeometry(.5,.015,.06),gold,0,.06,.12);}
 const hitTargets=[];objectGroups.forEach(g=>g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.userData.itemIndex=g.userData.index;hitTargets.push(o);}}));box.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
 let selected=-1,closed=true;
-function selectItem(index){selected=index;choices.forEach((b,i)=>b.classList.toggle('active',i===index));const d=descriptions[index];detail.querySelector('.unbox-detail-index').textContent=String(index+1).padStart(2,'0')+' / 11';detail.querySelector('strong').textContent=d[0];detail.querySelector('p').textContent=d[1];objectGroups.forEach((g,i)=>g.scale.setScalar(i===index?1.13:1));}
+function selectItem(index){if(index<0||index>=descriptions.length)return;selected=index;choices.forEach((b,i)=>b.classList.toggle('active',i===index));const d=descriptions[index];detail.querySelector('.unbox-detail-index').textContent=String(index+1).padStart(2,'0')+' / 11';detail.querySelector('strong').textContent=d[0];detail.querySelector('p').textContent=d[1];objectGroups.forEach((g,i)=>{g.userData.targetScale=i===index?1.07:1;});}
 choices.forEach((b,i)=>b.addEventListener('click',()=>selectItem(i)));
-function setLid(open){closed=!open;lidPivot.rotation.x=open?-1.08:0;openButton.innerHTML=open?'بستن جعبه <span>↙</span>':'باز کردن جعبه <span>↗</span>';objectGroups.forEach(g=>{g.visible=open;});}
+let isOpen=false,revealProgress=0,revealTarget=0;
+function setLid(open){isOpen=!!open;closed=!isOpen;revealTarget=isOpen?1:0;openButton.innerHTML=isOpen?'بستن جعبه <span>↙</span>':'باز کردن جعبه <span>↗</span>;openButton.setAttribute('aria-expanded',String(isOpen));}
 openButton?.addEventListener('click',()=>setLid(closed));
-setLid(false); // Keep the full contents concealed until the first opening.
-resetButton?.addEventListener('click',()=>{controls.reset();camera.position.set(9.8,8.2,12.5);controls.target.set(0,.48,0);controls.update();});
+setLid(false); // Contents remain concealed until the lid begins opening.
+resetButton?.addEventListener('click',()=>{controls.reset();camera.position.set(9.8,8.2,12.5);controls.target.set(0,.78,0);controls.update();});
 const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
-canvas.addEventListener('pointerup',event=>{const rect=canvas.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(hitTargets,false)[0];if(hit&&hit.object.userData.itemIndex!==undefined)selectItem(hit.object.userData.itemIndex);});
+let pointerStart=null;
+canvas.addEventListener('pointerdown',event=>{pointerStart={x:event.clientX,y:event.clientY};});
+canvas.addEventListener('pointerup',event=>{if(!isOpen||!pointerStart)return;const moved=Math.hypot(event.clientX-pointerStart.x,event.clientY-pointerStart.y);pointerStart=null;if(moved>7)return;const rect=canvas.getBoundingClientRect();pointer.x=((event.clientX-rect.left)/rect.width)*2-1;pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(hitTargets,false)[0];if(hit&&hit.object.userData.itemIndex!==undefined)selectItem(hit.object.userData.itemIndex);});
 function resize(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);}
 const observer=new ResizeObserver(resize);observer.observe(wrap);resize();
 const clock=new THREE.Clock();
-function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime();objectGroups.forEach((g,i)=>{g.position.y=itemPositions[i][1]+Math.sin(t*.75+i*.7)*.055;if(i!==selected)g.rotation.y+=.0018;});controls.update();renderer.render(scene,camera);}
+function animate(){requestAnimationFrame(animate);lidPivot.rotation.x+=(revealTarget?-.98:0-lidPivot.rotation.x)*.085;revealProgress+=(revealTarget-revealProgress)*.085;objectGroups.forEach((g,i)=>{const stagger=Math.max(0,Math.min(1,(revealProgress-i*.025)/.975));g.visible=stagger>.012;const target=.78*g.userData.targetScale*stagger;const current=g.scale.x;const next=current+(target-current)*.18;g.scale.setScalar(next);});controls.update();renderer.render(scene,camera);}
 animate();loading?.classList.add('is-ready');selectItem(0);
 }

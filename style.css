@@ -333,3 +333,62 @@ body{overscroll-behavior-y:contain}
  .header{-webkit-backdrop-filter:blur(24px) saturate(165%);backdrop-filter:blur(24px) saturate(165%)}
 }
 @media(prefers-reduced-motion:reduce){.header:after{animation:none;display:none}}
+
+
+/* AXT announcement: editorial champagne glass capsule */
+.announcement-bar{
+ position:relative;isolation:isolate;overflow:hidden;
+ width:min(1120px,calc(100% - 9%));min-height:104px;margin:18px auto 24px;
+ padding:17px 25px;display:flex;align-items:center;justify-content:space-between;gap:22px;
+ color:#5d4a2d;text-align:right;flex-wrap:nowrap;
+ border:1px solid rgba(183,153,103,.34);border-radius:18px;
+ background:linear-gradient(112deg,rgba(255,255,255,.94),rgba(249,244,233,.96) 46%,rgba(239,227,204,.88));
+ box-shadow:0 12px 34px rgba(100,77,39,.075),inset 0 1px 0 #fff,inset 0 -1px 0 rgba(183,153,103,.12);
+}
+.announcement-bar:before{content:"";position:absolute;inset:1px;border-radius:17px;background:radial-gradient(ellipse at 12% 50%,rgba(255,255,255,.95),transparent 40%),linear-gradient(115deg,transparent 25%,rgba(255,255,255,.58) 48%,transparent 68%);transform:translateX(-110%);animation:announcementGlassPass 8s ease-in-out infinite;pointer-events:none;z-index:-1}
+.announcement-orbit{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;border:1px solid #c8ae7e;border-radius:50%;background:radial-gradient(circle,#fff 0,#f4ead7 70%,#e8d8ba 100%);box-shadow:inset 0 0 0 6px #ffffff90,0 6px 18px #92734418;color:#a88b58;font-size:26px}
+.announcement-content{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:1;min-width:0;position:relative}
+.announcement-kicker{display:flex;align-items:center;gap:8px;font-size:8px;letter-spacing:1.2px;color:#a38b60;font-weight:700}
+.announcement-kicker i{width:6px;height:6px;border-radius:50%;background:#a98b59;box-shadow:0 0 0 4px #b69a671c}
+.announcement-kicker b{color:#d1bd98}
+.announcement-message{font-size:15px;line-height:1.7;font-weight:700;color:#443a2b}
+.announcement-detail{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:10px;color:#897657}
+.announcement-detail strong{font-weight:700;color:#9b7d4d}
+.announcement-detail>span:not(.announcement-state){color:#c1a575}
+.announcement-state{margin-right:4px;padding:4px 9px;border-radius:30px;background:#e9dfcc;color:#816b45;font-size:8px}
+.announcement-endmark{direction:ltr;display:flex;align-items:center;gap:8px;padding:10px 13px;border:1px solid #d8c8a9;border-radius:10px;background:#ffffff8c;font:600 11px Arial,sans-serif;letter-spacing:2px;color:#9a8056;white-space:nowrap}
+.announcement-endmark b{font-size:14px;font-weight:400}
+@keyframes announcementGlassPass{0%,55%{transform:translateX(-110%);opacity:0}65%{opacity:1}90%,100%{transform:translateX(110%);opacity:0}}
+.about-section{position:relative;margin-top:30px;padding:clamp(55px,7vw,100px) clamp(18px,5vw,70px);border:1px solid #e8dfd0;border-radius:24px;background:radial-gradient(ellipse at 92% 4%,rgba(226,211,181,.28),transparent 34%),linear-gradient(145deg,#fffefa 0%,#faf7f0 54%,#f3ecdf 100%);box-shadow:0 24px 70px rgba(91,70,37,.055);overflow:hidden}
+.about-section:before{content:"";position:absolute;inset:12px;border:1px solid rgba(190,164,116,.18);border-radius:17px;pointer-events:none}
+.about-section>.section-top,.about-section>.about-hero,.about-section>.about-story-grid,.about-section>.about-ui-panel,.about-section>.about-principles,.about-section>.about-note{position:relative;z-index:1}
+.about-section>.section-top{margin-bottom:20px}
+.about-hero{border-radius:20px;min-height:300px;padding:clamp(25px,4vw,48px);background:radial-gradient(ellipse at 82% 45%,#e7d8ba 0,transparent 42%),linear-gradient(125deg,#fffefa,#eee5d4);box-shadow:inset 0 1px 0 #fff,0 15px 35px #6b54250b}
+.about-emblem{box-shadow:0 18px 45px #5c4a2915,inset 0 0 0 10px #ffffff70,0 0 0 8px #ffffff55}
+.about-story-grid{gap:16px}
+.about-story-card{border-radius:15px;min-height:230px;background:linear-gradient(150deg,#fff,#fbf8f1);box-shadow:0 8px 24px rgba(91,70,37,.035)}
+.about-story-card:hover{box-shadow:0 18px 36px rgba(91,70,37,.10)}
+.about-card-icon{width:46px;height:46px;display:grid;place-items:center;border:1px solid #e9dfcd;border-radius:14px;background:linear-gradient(145deg,#fff,#f2eadb);box-shadow:inset 0 1px 0 #fff}
+.about-ui-panel{border-radius:18px;box-shadow:0 18px 40px rgba(36,34,27,.12),inset 0 1px 0 #ffffff16}
+.about-principle-list>div{border-radius:12px;background:linear-gradient(140deg,#fffefa,#f6f1e7);box-shadow:0 6px 18px #6b542508}
+.about-note{border-radius:0 14px 14px 0;background:linear-gradient(100deg,#f8f2e7,#fffdf8);box-shadow:0 8px 25px #6b542508}
+@media(max-width:760px){
+ .announcement-bar{width:calc(100% - 28px);min-height:0;margin:13px auto 18px;padding:13px 14px;gap:11px;border-radius:15px}
+ .announcement-orbit{width:46px;height:46px;flex-basis:46px;font-size:20px}
+ .announcement-message{font-size:12px}
+ .announcement-detail{font-size:9px;gap:6px}
+ .announcement-endmark{padding:8px;font-size:9px}
+ .about-section{margin:18px 12px 0;border-radius:19px;padding:62px 17px 70px}
+ .about-section:before{inset:7px;border-radius:13px}
+}
+@media(max-width:480px){
+ .announcement-bar{align-items:flex-start;padding:12px 11px;gap:9px}
+ .announcement-orbit{width:39px;height:39px;flex-basis:39px;font-size:17px;margin-top:5px}
+ .announcement-kicker{font-size:7px}
+ .announcement-message{font-size:11px}
+ .announcement-detail{font-size:8px;gap:5px}
+ .announcement-state{font-size:7px;padding:3px 7px}
+ .announcement-endmark{display:none}
+ .about-section{margin-inline:8px;padding:55px 13px 60px}
+}
+@media(prefers-reduced-motion:reduce){.announcement-bar:before{animation:none}}

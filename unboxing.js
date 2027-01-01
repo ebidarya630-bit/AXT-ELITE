@@ -56,7 +56,8 @@ const insert=new THREE.Mesh(new THREE.BoxGeometry(5.34,.035,3.39),champagne);ins
 const cavity=new THREE.Mesh(new THREE.BoxGeometry(5.22,.018,3.27),new THREE.MeshStandardMaterial({color:0x75654b,roughness:.72}));cavity.position.set(0,.334,0);box.add(cavity);
 const sideLine=new THREE.EdgesGeometry(new THREE.BoxGeometry(5.8,1.48,3.85));const edge=new THREE.LineSegments(sideLine,new THREE.LineBasicMaterial({color:0x8f7549,transparent:true,opacity:.65}));edge.position.set(0,.76,0);box.add(edge);
 const dividerMaterial=new THREE.MeshPhysicalMaterial({color:0xe9dfca,metalness:.12,roughness:.48});
-for(const x of [-1.3,0,1.3]){const divider=new THREE.Mesh(new THREE.BoxGeometry(.045,.14,3.25),dividerMaterial);divider.position.set(x,.405,0);box.add(divider);}
+for(const z of [-1.05,.05]){for(const x of [-1.3,0,1.3]){const divider=new THREE.Mesh(new THREE.BoxGeometry(.045,.14,1.02),dividerMaterial);divider.position.set(x,.405,z);box.add(divider);}}
+for(const x of [-.85,.85]){const divider=new THREE.Mesh(new THREE.BoxGeometry(.045,.14,1.02),dividerMaterial);divider.position.set(x,.405,1.12);box.add(divider);}
 for(const z of [-.5,.58]){const divider=new THREE.Mesh(new THREE.BoxGeometry(5.25,.14,.045),dividerMaterial);divider.position.set(0,.405,z);box.add(divider);}
 const lidPivot=new THREE.Group();lidPivot.position.set(0,1.5,-1.925);box.add(lidPivot);
 const lid=new THREE.Mesh(new THREE.BoxGeometry(5.9,.26,3.92),champagne);lid.position.set(0,.13,1.96);lidPivot.add(lid);
@@ -76,7 +77,7 @@ const objectGroups=[];
 const mat=(color,metalness=.2,roughness=.35,transparent=false,opacity=1)=>new THREE.MeshPhysicalMaterial({color,metalness,roughness,transparent,opacity,clearcoat:.5});
 function addGroup(index,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(.68);g.userData.index=index;g.userData.targetScale=1;box.add(g);objectGroups.push(g);return g;}
 function mesh(g,geometry,material,x=0,y=0,z=0){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);g.add(m);return m;}
-const itemPositions=[[-1.95,.62,-1.05],[-.65,.62,-1.05],[.65,.62,-1.05],[1.95,.62,-1.05],[-1.95,.62,.05],[-.65,.62,.05],[.65,.62,.05],[1.95,.62,.05],[-1.3,.62,1.12],[0,.62,1.12],[1.3,.62,1.12]];
+const itemPositions=[[-1.95,.62,-1.05],[-.65,.62,-1.05],[.65,.62,-1.05],[1.95,.62,-1.05],[-1.95,.62,.05],[-.65,.62,.05],[.65,.62,.05],[1.95,.62,.05],[-1.7,.62,1.12],[0,.62,1.12],[1.7,.62,1.12]];
 // 01 phone
 {const g=addGroup(0,...itemPositions[0]);const body=mesh(g,new THREE.BoxGeometry(.78,.13,1.45),dark);body.rotation.y=-.2;const back=mesh(g,new THREE.BoxGeometry(.73,.025,1.4),champagne,0,.078,0);back.rotation.y=-.2;const cam=mesh(g,new THREE.BoxGeometry(.3,.04,.32),gold,-.16,.1,-.48);cam.rotation.y=-.2;for(const [x,z] of [[-.25,-.57],[-.08,-.57],[-.25,-.4]])mesh(g,new THREE.CylinderGeometry(.045,.045,.025,20),silver,x,.13,z);}
  // 02 cable

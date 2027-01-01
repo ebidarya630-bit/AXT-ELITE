@@ -24,7 +24,7 @@ jobs:
           const source = fs.readFileSync('unboxing.js', 'utf8');
           const html = fs.readFileSync('index.html', 'utf8');
           const modelCount = [...source.matchAll(/addGroup\((\d+),\.\.\.itemPositions\[\1\]\)/g)].length;
-          if (modelCount !== 6) throw new Error(`Expected 6 3D item groups, found ${modelCount}`);
+          if (modelCount !== 11) throw new Error(`Expected 11 3D item groups, found ${modelCount}`);
           for (const id of ['unbox-canvas', 'unbox-canvas-wrap', 'unbox-open', 'unbox-reset', 'unbox-detail']) {
             if (!html.includes(`id="${id}"`)) throw new Error(`Missing required unboxing element: ${id}`);
           }
@@ -34,7 +34,7 @@ jobs:
           if (!source.includes('objectGroups.forEach(g=>{g.visible=open;})') && !source.includes('g.visible=stagger>.012')) {
             throw new Error('Item visibility animation is missing');
           }
-          console.log('Validated: 6 item models, package branding, tray structure, controls and animated reveal.');
+          console.log('Validated: 11 item models, package branding, tray structure, controls and animated reveal.');
           NODE
       - name: Install Playwright
         run: npm install --no-save --no-package-lock playwright
@@ -55,7 +55,7 @@ jobs:
             await page.waitForFunction(() => document.querySelector('.unbox-loading')?.classList.contains('is-ready'), null, { timeout: 30000 });
             const archiveCards = page.locator('.year-phone-card');
             if (await archiveCards.count() !== 4) throw new Error('Expected four XZ1 archive models');
-            if (await page.locator('.unbox-choice').count() !== 6) throw new Error('Expected exactly six confirmed package contents');
+            if (await page.locator('.unbox-choice').count() !== 11) throw new Error('Expected all eleven package contents');
             const expectedImages = { xz1: 'file_0000000048d89210a47cc22e2c3c5639.png', xz1plus: 'file_0000000048d89210a47cc22e2c3c5639.png', xz1pro: 'file_000000009de49210af8dd2183acd290c.png', xz1ultra: 'file_000000009de49210af8dd2183acd290c.png' };
             for (const [model, imageName] of Object.entries(expectedImages)) {
               await page.locator(`.year-phone-card[data-phone="${model}"]`).click();
@@ -79,8 +79,8 @@ jobs:
             await page.locator('#unbox-open').click();
             await page.waitForTimeout(1800);
             if (await page.locator('#unbox-open').getAttribute('aria-expanded') !== 'true') throw new Error('Box did not enter the open state');
-            await page.locator('.unbox-choice[data-item="5"]').click();
-            if (!(await page.locator('#unbox-detail strong').textContent()).includes('فلش USB')) throw new Error('Selecting the 6th item did not update its detail');
+            await page.locator('.unbox-choice[data-item="10"]').click();
+            if (!(await page.locator('#unbox-detail strong').textContent()).includes('کارت محصول به ارزش ۱۰۰ دلار')) throw new Error('Selecting the 6th item did not update its detail');
             await page.locator('#unbox-open').click();
             await page.waitForTimeout(500);
             if (await page.locator('#unbox-open').getAttribute('aria-expanded') !== 'false') throw new Error('Box did not close');
@@ -96,7 +96,7 @@ jobs:
               throw new Error('Mobile layout check failed: ' + JSON.stringify(mobile));
             }
             if (errors.length) throw new Error('Browser errors: ' + errors.join(' | '));
-            console.log('Passed four model specs and renders, seven colors, seven-year support, six-item WebGL unboxing, and mobile layout checks.');
+            console.log('Passed four model specs and renders, seven colors, seven-year support, eleven-item WebGL unboxing, and mobile layout checks.');
           } finally {
             await browser.close();
           }

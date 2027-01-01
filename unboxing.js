@@ -11,16 +11,11 @@ const resetButton=document.querySelector('#unbox-reset');
 if(canvas&&wrap){
 const descriptions=[
 ['گوشی AXT ELITE','دستگاه اصلی خانواده AXT ELITE XZ1'],
-['کابل شارژ USB','کابل USB برای اتصال و شارژ گوشی'],
+['کابل شارژ USB','کابل USB همراه گوشی برای شارژ'],
 ['آداپتور ۳۳ وات','آداپتور شارژ دیواری با توان ۳۳ وات'],
 ['قاب شفاف جامد','قاب محافظ شفاف با ظاهر ساده'],
 ['قاب شفاف طلایی','قاب شفاف با فریم پلاستیکی طلایی'],
-['فلش USB، ۳۲ گیگابایت','حافظه فلش USB با ظرفیت ۳۲ گیگابایت'],
-['۳ دفترچه راهنما','سه دفترچه راهنمای همراه محصول'],
-['۲ سوزن سیم‌کارت','دو ابزار خارج‌کردن خشاب سیم‌کارت'],
-['۱ عدد گلس','محافظ شیشه‌ای صفحه‌نمایش'],
-['۱ جایزه مخصوص','هدیه ویژه قرارگرفته در بسته‌بندی'],
-['کارت محصول به ارزش ۱۰۰ دلار','یک کارت محصول با ارزش اعلام‌شده ۱۰۰ دلار']
+['فلش USB','حافظه فلش USB همراه بسته‌بندی']
 ];
 const scene=new THREE.Scene();scene.background=new THREE.Color('#eee8dc');scene.fog=new THREE.Fog('#eee8dc',13,25);
 const camera=new THREE.PerspectiveCamera(34,1,.1,80);camera.position.set(7.2,6,8.5);
@@ -56,9 +51,8 @@ const insert=new THREE.Mesh(new THREE.BoxGeometry(5.34,.035,3.39),champagne);ins
 const cavity=new THREE.Mesh(new THREE.BoxGeometry(5.22,.018,3.27),new THREE.MeshStandardMaterial({color:0x75654b,roughness:.72}));cavity.position.set(0,.334,0);box.add(cavity);
 const sideLine=new THREE.EdgesGeometry(new THREE.BoxGeometry(5.8,1.48,3.85));const edge=new THREE.LineSegments(sideLine,new THREE.LineBasicMaterial({color:0x8f7549,transparent:true,opacity:.65}));edge.position.set(0,.76,0);box.add(edge);
 const dividerMaterial=new THREE.MeshPhysicalMaterial({color:0xe9dfca,metalness:.12,roughness:.48});
-for(const z of [-1.05,.05]){for(const x of [-1.3,0,1.3]){const divider=new THREE.Mesh(new THREE.BoxGeometry(.045,.14,1.02),dividerMaterial);divider.position.set(x,.405,z);box.add(divider);}}
-for(const x of [-.85,.85]){const divider=new THREE.Mesh(new THREE.BoxGeometry(.045,.14,1.02),dividerMaterial);divider.position.set(x,.405,1.12);box.add(divider);}
-for(const z of [-.5,.58]){const divider=new THREE.Mesh(new THREE.BoxGeometry(5.25,.14,.045),dividerMaterial);divider.position.set(0,.405,z);box.add(divider);}
+for(const x of [-.91,.91]){const divider=new THREE.Mesh(new THREE.BoxGeometry(.045,.14,3.2),dividerMaterial);divider.position.set(x,.405,0);box.add(divider);}
+const rowDivider=new THREE.Mesh(new THREE.BoxGeometry(5.25,.14,.045),dividerMaterial);rowDivider.position.set(0,.405,.05);box.add(rowDivider);
 const lidPivot=new THREE.Group();lidPivot.position.set(0,1.5,-1.925);box.add(lidPivot);
 const lid=new THREE.Mesh(new THREE.BoxGeometry(5.9,.26,3.92),champagne);lid.position.set(0,.13,1.96);lidPivot.add(lid);
 const lidInset=new THREE.Mesh(new THREE.BoxGeometry(5.62,.035,3.65),gold);lidInset.position.set(0,-.02,1.96);lidPivot.add(lidInset);
@@ -77,7 +71,7 @@ const objectGroups=[];
 const mat=(color,metalness=.2,roughness=.35,transparent=false,opacity=1)=>new THREE.MeshPhysicalMaterial({color,metalness,roughness,transparent,opacity,clearcoat:.5});
 function addGroup(index,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);g.scale.setScalar(.68);g.userData.index=index;g.userData.targetScale=1;box.add(g);objectGroups.push(g);return g;}
 function mesh(g,geometry,material,x=0,y=0,z=0){const m=new THREE.Mesh(geometry,material);m.position.set(x,y,z);g.add(m);return m;}
-const itemPositions=[[-1.95,.62,-1.05],[-.65,.62,-1.05],[.65,.62,-1.05],[1.95,.62,-1.05],[-1.95,.62,.05],[-.65,.62,.05],[.65,.62,.05],[1.95,.62,.05],[-1.7,.62,1.12],[0,.62,1.12],[1.7,.62,1.12]];
+const itemPositions=[[-1.8,.62,-.82],[0,.62,-.82],[1.8,.62,-.82],[-1.8,.62,.92],[0,.62,.92],[1.8,.62,.92]];
 // 01 phone
 {const g=addGroup(0,...itemPositions[0]);const body=mesh(g,new THREE.BoxGeometry(.78,.13,1.45),dark);body.rotation.y=-.2;const back=mesh(g,new THREE.BoxGeometry(.73,.025,1.4),champagne,0,.078,0);back.rotation.y=-.2;const cam=mesh(g,new THREE.BoxGeometry(.3,.04,.32),gold,-.16,.1,-.48);cam.rotation.y=-.2;for(const [x,z] of [[-.25,-.57],[-.08,-.57],[-.25,-.4]])mesh(g,new THREE.CylinderGeometry(.045,.045,.025,20),silver,x,.13,z);}
  // 02 cable
@@ -90,19 +84,9 @@ const itemPositions=[[-1.95,.62,-1.05],[-.65,.62,-1.05],[.65,.62,-1.05],[1.95,.6
 {const g=addGroup(4,...itemPositions[4]);mesh(g,new THREE.BoxGeometry(.8,.13,1.47),gold);mesh(g,new THREE.BoxGeometry(.73,.035,1.4),glass,0,.08,0);mesh(g,new THREE.BoxGeometry(.3,.04,.32),champagne,-.17,.105,-.5);}
  // 06 USB
 {const g=addGroup(5,...itemPositions[5]);mesh(g,new THREE.BoxGeometry(.7,.22,.28),gold);mesh(g,new THREE.BoxGeometry(.23,.18,.25),silver,-.45,0,0);mesh(g,new THREE.BoxGeometry(.08,.12,.1),dark,-.57,0,0);}
- // 07 three booklets
-{const g=addGroup(6,...itemPositions[6]);for(let i=0;i<3;i++){const b=mesh(g,new THREE.BoxGeometry(.62,.09,.82),i===1?champagne:ivory,(i-1)*.12,i*.1,(i-1)*-.08);b.rotation.y=(i-1)*-.12;const stripe=mesh(g,new THREE.BoxGeometry(.38,.012,.035),gold,(i-1)*.12,i*.1+.05,(i-1)*-.08+.23);stripe.rotation.y=(i-1)*-.12;}}
- // 08 SIM tools
-{const g=addGroup(7,...itemPositions[7]);for(let i=0;i<2;i++){const pin=mesh(g,new THREE.CylinderGeometry(.018,.018,.68,12),silver,(i-.5)*.24,0,0);pin.rotation.z=.12;const ring=mesh(g,new THREE.TorusGeometry(.09,.018,8,24),silver,(i-.5)*.24,.34,0);}}
- // 09 screen protector
-{const g=addGroup(8,...itemPositions[8]);const plate=mesh(g,new THREE.BoxGeometry(.76,.035,1.4),glass);const edge=mesh(g,new THREE.BoxGeometry(.8,.012,1.44),silver,0,-.025,0);edge.material=mat(0xb9c9c7,.35,.18,true,.7);}
- // 10 gift
-{const g=addGroup(9,...itemPositions[9]);mesh(g,new THREE.BoxGeometry(.66,.5,.66),gold,0,0,0);mesh(g,new THREE.BoxGeometry(.12,.53,.68),champagne,0,.02,0);mesh(g,new THREE.BoxGeometry(.68,.53,.12),champagne,0,.02,0);const bow1=mesh(g,new THREE.TorusGeometry(.17,.035,10,28,Math.PI),champagne,-.13,.3,0);bow1.rotation.z=Math.PI;const bow2=mesh(g,new THREE.TorusGeometry(.17,.035,10,28,Math.PI),champagne,.13,.3,0);}
- // 11 value card
-{const g=addGroup(10,...itemPositions[10]);const card=mesh(g,new THREE.BoxGeometry(1.05,.07,.68),champagne);const border=mesh(g,new THREE.BoxGeometry(.98,.015,.61),gold,0,.045,0);border.material=mat(0xb18f58,.65,.25);const mark=mesh(g,new THREE.BoxGeometry(.5,.015,.06),gold,0,.06,.12);}
 const hitTargets=[];objectGroups.forEach(g=>g.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;o.userData.itemIndex=g.userData.index;hitTargets.push(o);}}));box.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;}});
 let selected=-1,closed=true;
-function selectItem(index){if(index<0||index>=descriptions.length)return;selected=index;choices.forEach((b,i)=>b.classList.toggle('active',i===index));const d=descriptions[index];detail.querySelector('.unbox-detail-index').textContent=String(index+1).padStart(2,'0')+' / 11';detail.querySelector('strong').textContent=d[0];detail.querySelector('p').textContent=d[1];objectGroups.forEach((g,i)=>{g.userData.targetScale=i===index?1.05:1;});}
+function selectItem(index){if(index<0||index>=descriptions.length)return;selected=index;choices.forEach((b,i)=>b.classList.toggle('active',i===index));const d=descriptions[index];detail.querySelector('.unbox-detail-index').textContent=String(index+1).padStart(2,'0')+' / 06';detail.querySelector('strong').textContent=d[0];detail.querySelector('p').textContent=d[1];objectGroups.forEach((g,i)=>{g.userData.targetScale=i===index?1.05:1;});}
 choices.forEach((b,i)=>b.addEventListener('click',()=>selectItem(i)));
 let isOpen=false,revealProgress=0,revealTarget=0;
 function setLid(open){isOpen=!!open;closed=!isOpen;revealTarget=isOpen?1:0;openButton.innerHTML=isOpen?'بستن جعبه <span>↙</span>':'باز کردن جعبه <span>↗</span>';openButton.setAttribute('aria-expanded',String(isOpen));}

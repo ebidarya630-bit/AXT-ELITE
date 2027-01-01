@@ -183,3 +183,13 @@ body{overscroll-behavior-y:contain}
 .spec-color i.gold-cream{background:linear-gradient(135deg,#c8a86c 0 35%,#f1e4c8 36% 65%,#d7c3a0 66%)}
 .spec-color i.mint{background:linear-gradient(135deg,#d4b474 0 48%,#9bd8c0 49%)}
 @media(max-width:480px){.spec-color-list{grid-template-columns:1fr}.spec-color{font-size:10px}}
+
+/* Global pricing and special-finish premium */
+.spec-price{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0;padding:14px;background:linear-gradient(135deg,#fffdf8,#f5eddd);border:1px solid #e8dcc5;border-radius:13px}
+.spec-price>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.spec-price small{font-size:10px;color:#8f7955;font-weight:600}
+.spec-price strong{font-size:25px;line-height:1.2;color:#29251f;letter-spacing:-.7px}
+.spec-price-upgrade{padding-left:12px;border-left:1px solid #e4d7bf}
+.spec-price-upgrade b{font-size:19px;color:#a27b38}
+.spec-price-upgrade span{font-size:10px;color:#64563e}
+@media(max-width:420px){.spec-price{gap:7px;padding:11px}.spec-price strong{font-size:21px}.spec-price-upgrade b{font-size:17px}}

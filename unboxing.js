@@ -58,7 +58,7 @@ const phoneBody=new THREE.Mesh(new THREE.BoxGeometry(1.05,.14,1.78),dark);phone.
 const phoneBack=new THREE.Mesh(new THREE.BoxGeometry(.99,.025,1.72),new THREE.MeshPhysicalMaterial({color:0x4b4c48,metalness:.55,roughness:.22}));phoneBack.position.y=.083;phone.add(phoneBack);
 const cameraPlate=new THREE.Mesh(new THREE.BoxGeometry(.46,.045,.48),gold);cameraPlate.position.set(-.23,.11,-.56);phone.add(cameraPlate);
 for(const [x,z] of [[-.35,-.67],[-.12,-.67],[-.35,-.44]]){const lens=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.025,24),silver);lens.position.set(x,.145,z);phone.add(lens);const iris=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.01,24),dark);iris.position.set(x,.163,z);phone.add(iris);}
-const phoneScreen=new THREE.Mesh(new THREE.BoxGeometry(.94,.018,1.66),new THREE.MeshPhysicalMaterial({color:0x242b2a,metalness:.15,roughness:.16,clearcoat:1}));phoneScreen.position.y=-.083;phone.add(phoneScreen);
+const phoneScreen=new THREE.Mesh(new THREE.BoxGeometry(.94,.018,1.66),new THREE.MeshPhysicalMaterial({color:0x242b2a,metalness:.15,roughness:.16,clearcoat:1}));phoneScreen.position.y=-.083;phone.add(phoneScreen);phone.visible=false;
 const objectGroups=[];
 const mat=(color,metalness=.2,roughness=.35,transparent=false,opacity=1)=>new THREE.MeshPhysicalMaterial({color,metalness,roughness,transparent,opacity,clearcoat:.5});
 function addGroup(index,x,y,z){const g=new THREE.Group();g.position.set(x,y,z);g.userData.index=index;scene.add(g);objectGroups.push(g);return g;}

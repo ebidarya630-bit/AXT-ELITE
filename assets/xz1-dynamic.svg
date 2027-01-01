@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1000" role="img" aria-label="AXT ELITE XZ1 با داینامیک آیلند">
+<defs>
+ <linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff5df"/><stop offset=".45" stop-color="#c5a873"/><stop offset="1" stop-color="#806943"/></linearGradient>
+ <linearGradient id="back" x2="1" y2="1"><stop stop-color="#17465a"/><stop offset=".55" stop-color="#092b3c"/><stop offset="1" stop-color="#061b2b"/></linearGradient>
+ <linearGradient id="screen" x2="1" y2="1"><stop stop-color="#fff0f2"/><stop offset=".5" stop-color="#f8dce2"/><stop offset="1" stop-color="#f4e3c9"/></linearGradient>
+ <linearGradient id="ribbon" x2="1" y2="1"><stop stop-color="#fff4dd"/><stop offset=".48" stop-color="#e7b85f"/><stop offset="1" stop-color="#fff9ee"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-30%" width="180%" height="180%"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="900" height="1000" fill="#fff"/>
+<ellipse cx="450" cy="930" rx="330" ry="28" fill="#7b6848" opacity=".12" filter="url(#shadow)"/>
+<!-- rear handset -->
+<g transform="translate(125 40)">
+ <rect x="4" y="12" width="300" height="900" rx="58" fill="#776344" opacity=".16" filter="url(#shadow)"/>
+ <rect x="0" y="0" width="300" height="900" rx="58" fill="url(#gold)" stroke="#75664f" stroke-width="3"/>
+ <rect x="9" y="9" width="282" height="882" rx="50" fill="url(#back)" stroke="#fff1d2" stroke-width="3"/>
+ <rect x="22" y="22" width="256" height="250" rx="42" fill="#0b3145" stroke="#e9d8b7" stroke-width="7"/>
+ <g fill="#07121c" stroke="url(#gold)" stroke-width="8">
+  <circle cx="92" cy="95" r="52"/><circle cx="210" cy="95" r="38"/><circle cx="92" cy="211" r="49"/><circle cx="210" cy="211" r="32"/>
+ </g>
+ <g fill="#173f5a"><circle cx="92" cy="95" r="18"/><circle cx="210" cy="95" r="12"/><circle cx="92" cy="211" r="17"/><circle cx="210" cy="211" r="10"/></g>
+ <text x="220" y="310" text-anchor="middle" fill="#f3e5c7" font-family="Arial" font-size="21">coxe</text>
+ <text x="220" y="333" text-anchor="middle" fill="#f3e5c7" font-family="Arial" font-size="10">AI CAMERA</text>
+ <text x="220" y="385" text-anchor="middle" fill="#f3e5c7" font-family="Arial" font-size="27">Elite</text>
+ <circle cx="150" cy="555" r="118" fill="none" stroke="#e9d5ad" stroke-width="12"/>
+ <path d="M92 659 A118 118 0 1 1 208 659" fill="none" stroke="#e9d5ad" stroke-width="12" stroke-linecap="round"/>
+ <path d="M150 790v55" stroke="#e9d5ad" stroke-width="10" stroke-linecap="round"/>
+ <text x="150" y="820" text-anchor="middle" fill="#fff0d6" font-family="Arial" font-size="10">Designed by AXT in Germany</text>
+</g>
+<!-- front handset -->
+<g transform="translate(475 40)">
+ <rect x="4" y="12" width="300" height="900" rx="58" fill="#776344" opacity=".16" filter="url(#shadow)"/>
+ <rect x="0" y="0" width="300" height="900" rx="58" fill="#141414" stroke="#b8a47f" stroke-width="3"/>
+ <rect x="9" y="9" width="282" height="882" rx="50" fill="url(#screen)" stroke="#fff" stroke-width="3"/>
+ <path d="M-5 400 C75 250 210 210 300 90 M-5 780 C100 600 220 640 305 490" fill="none" stroke="url(#ribbon)" stroke-width="13" opacity=".95"/>
+ <path d="M5 420 C80 280 220 235 292 100" fill="none" stroke="#fff" stroke-width="4" opacity=".8"/>
+ <text x="150" y="240" text-anchor="middle" fill="#161616" font-family="Arial" font-size="58" font-weight="700" letter-spacing="3">AXT</text>
+ <text x="150" y="285" text-anchor="middle" fill="#161616" font-family="Arial" font-size="31" letter-spacing="2">ELITE XZ1</text>
+ <rect x="105" y="28" width="90" height="26" rx="13" fill="#050505"/><circle cx="177" cy="41" r="5" fill="#356dba"/>
+ <g font-family="Arial" text-anchor="middle" fill="#28231c">
+  <rect x="42" y="360" width="216" height="112" rx="20" fill="#fffaf2" fill-opacity=".85" stroke="#d7c4a0" stroke-width="2"/>
+  <text x="150" y="415" font-size="39" font-weight="700">8 GB</text><text x="150" y="445" font-size="18">RAM</text>
+  <rect x="42" y="490" width="216" height="112" rx="20" fill="#fffaf2" fill-opacity=".85" stroke="#d7c4a0" stroke-width="2"/>
+  <text x="150" y="545" font-size="37" font-weight="700">256 GB</text><text x="150" y="575" font-size="18">STORAGE</text>
+  <rect x="42" y="620" width="216" height="112" rx="20" fill="#fffaf2" fill-opacity=".85" stroke="#d7c4a0" stroke-width="2"/>
+  <text x="150" y="675" font-size="39" font-weight="700">4G</text><text x="150" y="705" font-size="18">NETWORK</text>
+ </g>
+</g>
+<text x="450" y="980" text-anchor="middle" fill="#a38b60" font-family="Arial" font-size="16" letter-spacing="6">AXT ELITE / XZ1 SERIES</text>
+</svg>

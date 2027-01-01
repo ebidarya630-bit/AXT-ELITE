@@ -10,7 +10,50 @@ xz1plus:{image:'https://raw.githubusercontent.com/ebidarya630-bit/AXT-ELITE/main
 xz1pro:{image:'https://raw.githubusercontent.com/ebidarya630-bit/AXT-ELITE/main/file_000000009de49210af8dd2183acd290c.png',title:'AXT ELITE XZ1 PRO',price:400,subtitle:'نسخه حرفه‌ای با داینامیک آیلند',features:'تمام مشخصات XZ1، به‌علاوه داینامیک آیلند، هویت بصری بهتر و بهبودهای تکمیلی.',camera:'دوربین اصلی ۲۰۰ مگاپیکسل + اولتراواید ۱۲ مگاپیکسل؛ فیلم‌برداری 1080p با نرخ ۳۰ فریم‌برثانیه.'},
 xz1ultra:{image:'https://raw.githubusercontent.com/ebidarya630-bit/AXT-ELITE/main/file_000000009de49210af8dd2183acd290c.png',title:'AXT ELITE XZ1 ULTRA',price:600,subtitle:'نسخه ممتاز و حرفه‌ای خانواده',features:'تمام ویژگی‌های نسخه‌های پایه و ارتقایافته، با هویت بصری بهتر، بهبودهای بیشتر و تجربه‌ای حرفه‌ای‌تر.',camera:'دوربین اصلی ۲۰۰ مگاپیکسل + اولتراواید ۱۲ مگاپیکسل؛ فیلم‌برداری 1080p با نرخ ۳۰ فریم‌برثانیه.'}
 };
-const openSpec=key=>{const p=phoneData[key];if(!p)return;document.querySelector('#modal-code').textContent='AXT ELITE / XZ1 SERIES';document.querySelector('#modal-title').textContent=p.title;let productImage=modal.querySelector('.spec-product-image');if(!productImage){productImage=document.createElement('img');productImage.className='spec-product-image';productImage.alt='تصویر '+p.title;document.querySelector('#modal-title').after(productImage);}productImage.src=p.image;productImage.alt='نمای جلو و پشت '+p.title;document.querySelector('#modal-description').textContent=p.subtitle;let spec=modal.querySelector('.spec-extra');if(!spec){spec=document.createElement('div');spec.className='spec-extra';modal.querySelector('.modal-rule').after(spec);}spec.innerHTML='<div class="spec-price"><div><small>قیمت جهانی نسخه استاندارد</small><strong><div class="spec-item"><small>باتری</small><strong>۵۰۰۰ میلی‌آمپرساعت</strong></div><div class="spec-item"><small>رم</small><strong>۸ گیگابایت</strong></div><div class="spec-item"><small>حافظه داخلی</small><strong>۲۵۶ گیگابایت</strong></div><div class="spec-item"><small>پردازنده</small><strong>Snapdragon 685</strong></div><div class="spec-item"><small>نمایشگر</small><strong>AMOLED / ۱۲۰ هرتز</strong></div><div class="spec-item"><small>اندازه نمایشگر</small><strong>۶.۹ اینچ</strong></div><div class="spec-item"><small>بدنه و فریم</small><strong>پلاستیک و شیشه</strong></div><div class="spec-item"><small>سیستم‌عامل</small><strong>Android 16</strong></div><div class="spec-item"><small>رابط کاربری</small><strong>XT UI 1.0.0.0</strong></div><div class="spec-item"><small>پشتیبانی نرم‌افزاری</small><strong>۷ سال به‌روزرسانی نرم‌افزاری</strong></div><div class="spec-item"><small>دوربین جلو</small><strong>در اطلاعات فعلی مشخص نشده</strong></div></div><div class="spec-feature"><small>دوربین‌های مشترک تمام نسخه‌ها</small><p>'+p.camera+'</p></div><div class="spec-feature"><small>ویژگی نسخه</small><p>'+p.features+'</p></div><section class="spec-colors"><div class="spec-colors-head"><small>رنگ‌بندی خانواده XZ1</small><span>۷ انتخاب رنگ</span></div><div class="spec-color-list"><span class="spec-color"><i class="ice"></i>آبی یخی</span><span class="spec-color"><i class="black"></i>مشکی</span><span class="spec-color"><i class="cream"></i>کرمی چندرنگ اختصاصی</span><span class="spec-color"><i class="gold-black"></i>طلایی مشکی</span><span class="spec-color"><i class="gold-ice"></i>طلایی آبی یخی</span><span class="spec-color"><i class="gold-cream"></i>طلایی کرمی چندرنگ اختصاصی</span><span class="spec-color"><i class="mint"></i>طلایی نعنایی</span></div></section>';modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');modal.querySelector('.modal-close').focus();};
+const openSpec=key=>{
+ const p=phoneData[key];if(!p)return;
+ document.querySelector('#modal-code').textContent='AXT ELITE / XZ1 SERIES';
+ document.querySelector('#modal-title').textContent=p.title;
+ let productImage=modal.querySelector('.spec-product-image');
+ if(!productImage){productImage=document.createElement('img');productImage.className='spec-product-image';productImage.alt='تصویر '+p.title;document.querySelector('#modal-title').after(productImage);}
+ productImage.src=p.image;productImage.alt='نمای جلو و پشت '+p.title;
+ document.querySelector('#modal-description').textContent=p.subtitle;
+ let spec=modal.querySelector('.spec-extra');
+ if(!spec){spec=document.createElement('div');spec.className='spec-extra';modal.querySelector('.modal-rule').after(spec);}
+ spec.innerHTML=`
+ <div class="spec-price">
+  <div><small>قیمت جهانی نسخه استاندارد</small><strong>$${p.price}</strong></div>
+  <div class="spec-price-upgrade"><small>افزایش قیمت رنگ اختصاصی و طلایی</small><b>+$118</b><span>قیمت نسخه ویژه: $${p.price+118}</span></div>
+ </div>
+ <div class="spec-grid">
+  <div class="spec-item"><small>باتری</small><strong>۵۰۰۰ میلی‌آمپرساعت</strong></div>
+  <div class="spec-item"><small>رم</small><strong>۸ گیگابایت</strong></div>
+  <div class="spec-item"><small>حافظه داخلی</small><strong>۲۵۶ گیگابایت</strong></div>
+  <div class="spec-item"><small>پردازنده</small><strong>Snapdragon 685</strong></div>
+  <div class="spec-item"><small>نمایشگر</small><strong>AMOLED / ۱۲۰ هرتز</strong></div>
+  <div class="spec-item"><small>اندازه نمایشگر</small><strong>۶.۹ اینچ</strong></div>
+  <div class="spec-item"><small>بدنه و فریم</small><strong>پلاستیک و شیشه</strong></div>
+  <div class="spec-item"><small>سیستم‌عامل</small><strong>Android 16</strong></div>
+  <div class="spec-item"><small>رابط کاربری</small><strong>XT UI 1.0.0.0</strong></div>
+  <div class="spec-item"><small>پشتیبانی نرم‌افزاری</small><strong>۷ سال به‌روزرسانی نرم‌افزاری</strong></div>
+  <div class="spec-item"><small>دوربین جلو</small><strong>در اطلاعات فعلی مشخص نشده</strong></div>
+ </div>
+ <div class="spec-feature"><small>دوربین‌های مشترک تمام نسخه‌ها</small><p>${p.camera}</p></div>
+ <div class="spec-feature"><small>ویژگی نسخه</small><p>${p.features}</p></div>
+ <section class="spec-colors">
+  <div class="spec-colors-head"><small>رنگ‌بندی خانواده XZ1</small><span>۷ انتخاب رنگ</span></div>
+  <div class="spec-color-list">
+   <span class="spec-color"><i class="ice"></i>آبی یخی</span>
+   <span class="spec-color"><i class="black"></i>مشکی</span>
+   <span class="spec-color"><i class="cream"></i>کرمی چندرنگ اختصاصی</span>
+   <span class="spec-color"><i class="gold-black"></i>طلایی مشکی</span>
+   <span class="spec-color"><i class="gold-ice"></i>طلایی آبی یخی</span>
+   <span class="spec-color"><i class="gold-cream"></i>طلایی کرمی چندرنگ اختصاصی</span>
+   <span class="spec-color"><i class="mint"></i>طلایی نعنایی</span>
+  </div>
+ </section>`;
+ modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.classList.add('modal-open');modal.querySelector('.modal-close').focus();
+};
 const renderYear=year=>{yearButtons.forEach(b=>{const active=b.dataset.year===year;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});if(year==='2026'){yearContent.innerHTML='<div class="year-heading"><div><span class="eyebrow">INTRODUCED IN</span><h3>AXT ELITE <em>2026</em></h3></div><span class="year-count">04 DEVICES</span></div><div class="year-phone-grid"><button class="year-phone-card" data-phone="xz1"><span class="phone-visual"><img src="assets/xz1-showcase.svg" alt=""></span><span class="phone-card-copy"><small>THE STARTING POINT</small><strong>AXT ELITE XZ1</strong><span>مشاهده مشخصات <b>↗</b></span></span></button><button class="year-phone-card" data-phone="xz1plus"><span class="phone-visual"><img src="assets/xz1plus-showcase.svg" alt=""></span><span class="phone-card-copy"><small>IDENTITY EDITION</small><strong>AXT ELITE XZ1+</strong><span>مشاهده مشخصات <b>↗</b></span></span></button><button class="year-phone-card" data-phone="xz1pro"><span class="phone-visual"><img src="assets/xz1pro-showcase.svg" alt=""></span><span class="phone-card-copy"><small>PRO EXPERIENCE</small><strong>AXT ELITE XZ1 PRO</strong><span>مشاهده مشخصات <b>↗</b></span></span></button><button class="year-phone-card" data-phone="xz1ultra"><span class="phone-visual"><img src="assets/xz1ultra-showcase.svg" alt=""></span><span class="phone-card-copy"><small>THE PROFESSIONAL</small><strong>AXT ELITE XZ1 ULTRA</strong><span>مشاهده مشخصات <b>↗</b></span></span></button></div>';}else{yearContent.innerHTML='<div class="year-empty"><strong>'+year+'</strong><p>هنوز گوشی‌ای برای این سال در آرشیو معرفی‌ها ثبت نشده است.<br>با معرفی محصولات جدید، این بخش به‌روزرسانی می‌شود.</p></div>';}};
 yearButtons.forEach(button=>button.addEventListener('click',()=>renderYear(button.dataset.year)));
 yearContent.addEventListener('click',event=>{const card=event.target.closest('[data-phone]');if(card)openSpec(card.dataset.phone);});

@@ -104,7 +104,7 @@ let selected=-1,closed=true;
 function selectItem(index){if(index<0||index>=descriptions.length)return;selected=index;choices.forEach((b,i)=>b.classList.toggle('active',i===index));const d=descriptions[index];detail.querySelector('.unbox-detail-index').textContent=String(index+1).padStart(2,'0')+' / 11';detail.querySelector('strong').textContent=d[0];detail.querySelector('p').textContent=d[1];objectGroups.forEach((g,i)=>{g.userData.targetScale=i===index?1.05:1;});}
 choices.forEach((b,i)=>b.addEventListener('click',()=>selectItem(i)));
 let isOpen=false,revealProgress=0,revealTarget=0;
-function setLid(open){isOpen=!!open;closed=!isOpen;revealTarget=isOpen?1:0;openButton.innerHTML=isOpen?'بستن جعبه <span>↙</span>':'باز کردن جعبه <span>↗</span>;openButton.setAttribute('aria-expanded',String(isOpen));}
+function setLid(open){isOpen=!!open;closed=!isOpen;revealTarget=isOpen?1:0;openButton.innerHTML=isOpen?'بستن جعبه <span>↙</span>':'باز کردن جعبه <span>↗</span>';openButton.setAttribute('aria-expanded',String(isOpen));}
 openButton?.addEventListener('click',()=>setLid(closed));
 setLid(false); // Contents remain concealed until the lid begins opening.
 resetButton?.addEventListener('click',()=>{controls.reset();camera.position.set(7.2,6,8.5);controls.target.set(0,.78,0);controls.update();});

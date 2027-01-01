@@ -55,10 +55,12 @@ jobs:
             await page.waitForFunction(() => document.querySelector('.unbox-loading')?.classList.contains('is-ready'), null, { timeout: 30000 });
             const archiveCards = page.locator('.year-phone-card');
             if (await archiveCards.count() !== 4) throw new Error('Expected four XZ1 archive models');
+            if (await page.locator('.unbox-choice').count() !== 6) throw new Error('Expected exactly six confirmed package contents');
             const expectedImages = { xz1: 'file_0000000048d89210a47cc22e2c3c5639.png', xz1plus: 'file_0000000048d89210a47cc22e2c3c5639.png', xz1pro: 'file_000000009de49210af8dd2183acd290c.png', xz1ultra: 'file_000000009de49210af8dd2183acd290c.png' };
             for (const [model, imageName] of Object.entries(expectedImages)) {
               await page.locator(`.year-phone-card[data-phone="${model}"]`).click();
-              const specText = await page.locator('#product-modal .spec-extra').innerText();
+              await page.waitForFunction(() => document.querySelector('#product-modal .spec-extra')?.textContent.includes('۷ سال به‌روزرسانی نرم‌افزاری'), null, { timeout: 5000 });
+              const specText = await page.locator('#product-modal .spec-extra').textContent();
               const imageSrc = await page.locator('#product-modal .spec-product-image').getAttribute('src');
               if (!specText.includes('۷ سال به‌روزرسانی نرم‌افزاری') || !specText.includes('Snapdragon 685') || !specText.includes('۷ انتخاب رنگ')) throw new Error(`Incomplete final specs for ${model}`);
               if (!imageSrc.includes(imageName)) throw new Error(`Incorrect product render assigned to ${model}`);
@@ -94,7 +96,7 @@ jobs:
               throw new Error('Mobile layout check failed: ' + JSON.stringify(mobile));
             }
             if (errors.length) throw new Error('Browser errors: ' + errors.join(' | '));
-            console.log('Passed desktop WebGL, open/close, item selection, and mobile layout checks.');
+            console.log('Passed four model specs and renders, seven colors, seven-year support, six-item WebGL unboxing, and mobile layout checks.');
           } finally {
             await browser.close();
           }
